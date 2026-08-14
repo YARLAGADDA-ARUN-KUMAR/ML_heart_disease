@@ -1,0 +1,7 @@
+column,strategy,fill_value
+ca,mean,0.6722408026755853
+thal,mean,4.73421926910299
+ca,median,0.0
+thal,median,3.0
+ca,mode,0.0
+thal,mode,3.0
