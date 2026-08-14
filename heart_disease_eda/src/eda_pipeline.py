@@ -37,7 +37,19 @@ from scipy import stats
 # ---------------------------------------------------------------------------
 # 0. CONFIG / PATHS
 # ---------------------------------------------------------------------------
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def _find_project_root():
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    if os.path.exists(os.path.join(script_dir, "data", "raw", "Heart_disease_UCI_locf.csv")):
+        return script_dir
+    parent_dir = os.path.dirname(script_dir)
+    if os.path.exists(os.path.join(parent_dir, "data", "raw", "Heart_disease_UCI_locf.csv")):
+        return parent_dir
+    sub_dir = os.path.join(script_dir, "heart_disease_eda")
+    if os.path.exists(os.path.join(sub_dir, "data", "raw", "Heart_disease_UCI_locf.csv")):
+        return sub_dir
+    return script_dir
+
+ROOT = _find_project_root()
 RAW_PATH = os.path.join(ROOT, "data", "raw", "Heart_disease_UCI_locf.csv")
 PROCESSED_DIR = os.path.join(ROOT, "data", "processed")
 FIG_DIR = os.path.join(ROOT, "outputs", "figures")
@@ -185,7 +197,7 @@ def plot_boxplot(df, col, save_path):
 def plot_target_breakdown(df, col, save_path):
     fig, ax = plt.subplots(figsize=(6, 4))
     if col in CONTINUOUS_COLS:
-        sns.violinplot(x=TARGET_COL, y=col, data=df, ax=ax, palette="Set2")
+        sns.violinplot(x=TARGET_COL, y=col, data=df, ax=ax, hue=TARGET_COL, palette="Set2", legend=False)
     else:
         sns.countplot(x=col, hue=TARGET_COL, data=df, ax=ax, palette="Set2")
     ax.set_title(f"{col} vs target (0=no disease, 1=disease)")

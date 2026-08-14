@@ -29,12 +29,41 @@ heart_disease_eda/
 ```
 
 ## How to run
+
+### Option 1: Automatic Setup via Virtual Environment (Recommended)
 ```bash
-cd heart_disease_eda
-pip install pandas numpy matplotlib seaborn scipy
-python src/eda_pipeline.py
+# Automated setup (creates .venv, installs requirements & registers Jupyter kernel)
+python setup_venv.py
 ```
-or open `notebook/heart_disease_eda.ipynb` in Jupyter.
+Or on Windows:
+```cmd
+setup_venv.bat
+```
+
+### Option 2: Manual venv Setup
+```bash
+# 1. Create virtual environment
+python -m venv .venv
+
+# 2. Activate virtual environment
+# Windows CMD:
+.venv\Scripts\activate.bat
+# Windows PowerShell:
+.venv\Scripts\Activate.ps1
+# Linux/macOS:
+source .venv/bin/activate
+
+# 3. Install requirements
+pip install -r requirements.txt
+
+# 4. Run pipeline
+python eda_pipeline.py
+# or
+python heart_disease_eda/src/eda_pipeline.py
+```
+
+### Option 3: Jupyter Notebook
+Open `heart_disease_eda/notebook/heart_disease_eda.ipynb` or `heart_disease_eda.ipynb` in Jupyter and select the **Python (heart-disease-eda venv)** kernel.
 
 ## Dataset
 303 rows, 14 columns (UCI Cleveland Heart Disease dataset — `age, sex, cp, trestbps, chol, fbs,
